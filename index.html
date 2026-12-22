@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123b68">
+  <title>Primevolt Employee Management</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div><div class="brand">PRIMEVOLT</div><div class="sub">Electrical Projects</div></div>
+    <button id="langBtn" class="small secondary">मराठी</button>
+  </header>
+
+  <main>
+    <section id="loginView" class="panel login">
+      <h1 data-en="Employee Login" data-mr="कर्मचारी लॉगिन">Employee Login</h1>
+      <p class="muted" data-en="Starter demo: use the sample accounts below." data-mr="प्रारंभिक डेमो: खालील नमुना खाते वापरा.">Starter demo: use the sample accounts below.</p>
+      <label data-en="Employee ID" data-mr="कर्मचारी आयडी">Employee ID</label>
+      <input id="empId" autocomplete="username" placeholder="PV001">
+      <label data-en="PIN" data-mr="पिन">PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="1234">
+      <button id="loginBtn" class="primary full" data-en="Login" data-mr="लॉगिन">Login</button>
+      <p id="loginMsg" class="error"></p>
+      <div class="demo"><b data-en="Demo accounts" data-mr="डेमो खाती">Demo accounts</b><br>
+        Owner: <code>OWNER / 2468</code><br>Supervisor: <code>SUP01 / 1357</code><br>Employee: <code>PV001 / 1234</code>
+      </div>
+    </section>
+
+    <section id="appView" hidden>
+      <div class="welcome">
+        <div><span class="muted" data-en="Welcome" data-mr="स्वागत">Welcome</span><h2 id="who">—</h2><span id="role" class="pill">—</span></div>
+        <button id="logoutBtn" class="secondary small" data-en="Logout" data-mr="लॉगआउट">Logout</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="presentCount">0</strong><span data-en="Present today" data-mr="आज उपस्थित">Present today</span></div>
+        <div class="stat"><strong id="expenseCount">0</strong><span data-en="Expense claims" data-mr="खर्च नोंदी">Expense claims</span></div>
+        <div class="stat"><strong id="advanceCount">0</strong><span data-en="Advance entries" data-mr="आगाऊ नोंदी">Advance entries</span></div>
+      </div>
+
+      <div class="grid">
+        <section class="panel">
+          <h3 data-en="Attendance" data-mr="हजेरी">Attendance</h3>
+          <label data-en="Project site" data-mr="प्रकल्प साइट">Project site</label>
+          <input id="site" placeholder="e.g. Thane Site">
+          <div class="row">
+            <button id="punchIn" class="primary" data-en="Punch In" data-mr="इन करा">Punch In</button>
+            <button id="punchOut" class="secondary" data-en="Punch Out" data-mr="आउट करा">Punch Out</button>
+          </div>
+          <p class="muted tiny" data-en="Location is requested only when you tap a punch button." data-mr="लोकेशन फक्त हजेरी बटण दाबल्यावर घेतले जाईल.">Location is requested only when you tap a punch button.</p>
+          <p id="attMsg" class="notice"></p>
+        </section>
+
+        <section class="panel">
+          <h3 data-en="Travel expense" data-mr="प्रवास खर्च">Travel expense</h3>
+          <label data-en="Type" data-mr="प्रकार">Type</label>
+          <select id="travelType"><option>Petrol</option><option>Bus</option><option>Train</option><option>Other</option></select>
+          <label data-en="Amount (₹)" data-mr="रक्कम (₹)">Amount (₹)</label>
+          <input id="travelAmount" type="number" min="1" placeholder="250">
+          <label data-en="Site / Note" data-mr="साइट / नोंद">Site / Note</label>
+          <input id="travelNote" placeholder="Site travel">
+          <button id="saveTravel" class="primary full" data-en="Submit expense" data-mr="खर्च जमा करा">Submit expense</button>
+          <p id="travelMsg" class="notice"></p>
+        </section>
+
+        <section class="panel">
+          <h3 data-en="Advance request" data-mr="आगाऊ रक्कम विनंती">Advance request</h3>
+          <label data-en="Amount (₹)" data-mr="रक्कम (₹)">Amount (₹)</label>
+          <input id="advanceAmount" type="number" min="1" placeholder="1000">
+          <label data-en="Reason" data-mr="कारण">Reason</label>
+          <input id="advanceNote" placeholder="Personal / travel">
+          <button id="saveAdvance" class="primary full" data-en="Submit request" data-mr="विनंती जमा करा">Submit request</button>
+          <p id="advanceMsg" class="notice"></p>
+        </section>
+
+        <section class="panel">
+          <h3 data-en="Daily wage record" data-mr="दैनिक मजुरी नोंद">Daily wage record</h3>
+          <label data-en="Daily wage (₹)" data-mr="दैनिक मजुरी (₹)">Daily wage (₹)</label>
+          <input id="wage" type="number" min="0" placeholder="800">
+          <label data-en="Present days" data-mr="उपस्थित दिवस">Present days</label>
+          <input id="days" type="number" min="0" step="0.5" placeholder="25">
+          <button id="calcWage" class="secondary full" data-en="Calculate sample wages" data-mr="मजुरी मोजा">Calculate sample wages</button>
+          <p id="wageResult" class="notice"></p>
+          <p class="tiny muted" data-en="Demo calculation only; supervisor must verify half-days, weekly offs and deductions." data-mr="फक्त डेमो गणना; अर्धा दिवस, साप्ताहिक सुट्टी व कपात पर्यवेक्षकाने तपासावी.">Demo calculation only; supervisor must verify half-days, weekly offs and deductions.</p>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="row spread"><h3 data-en="Recent activity" data-mr="अलीकडील नोंदी">Recent activity</h3><button id="exportBtn" class="secondary small" data-en="Export CSV" data-mr="CSV डाउनलोड">Export CSV</button></div>
+        <div id="activity" class="activity muted">No entries yet.</div>
+      </section>
+      <p id="adminNote" class="tiny muted"></p>
+    </section>
+  </main>
+  <footer>Primevolt Electrical Projects · Starter version 0.1</footer>
+  <script src="app.js"></script>
+</body>
+</html>
